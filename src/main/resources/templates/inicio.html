@@ -1,11 +1,34 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, ~{::main}, 'inicio')}">
 <head>
-    <meta charset="UTF-8">
-    <title>Fechou</title>
+    <title>Fechou - Orçamentos para prestadores de serviço</title>
 </head>
 <body>
-<h1>Fechou</h1>
-<p>Olá, <span th:text="${nome}">visitante</span>!</p>
+<main>
+    <div class="abertura">
+        <div class="texto">
+            <h1>Seu cliente abre o link e aprova o orçamento</h1>
+            <p>Monte o orçamento, envie pelo WhatsApp e saiba quando o cliente respondeu. Ele não precisa criar conta.</p>
+            <a class="botao" th:href="@{/clientes}">Ver meus clientes</a>
+        </div>
+        <div class="mesa">
+            <div class="papel">
+                <h2>Cobertura de casamento</h2>
+                <p class="suave">Exemplo de orçamento</p>
+                <dl>
+                    <div><dt>Fotografia, 8 horas</dt><dd>R$ 2.000,00</dd></div>
+                    <div><dt>Álbum impresso</dt><dd>R$ 600,00</dd></div>
+                    <div class="total"><dt>Total</dt><dd>R$ 2.600,00</dd></div>
+                </dl>
+                <p class="assinatura">Aprovado pelo cliente
+                    <svg viewBox="0 0 130 14" aria-hidden="true">
+                        <path d="M2 9C30 2 55 13 80 6S115 5 128 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
 </body>
 </html>

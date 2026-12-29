@@ -1,33 +1,40 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, ~{::main}, 'clientes')}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Clientes - Fechou</title>
 </head>
 <body>
-<h1>Clientes</h1>
-<p><a th:href="@{/clientes/novo}">Novo cliente</a></p>
+<main>
+    <div class="cabecalho">
+        <h1>Clientes</h1>
+        <a class="botao" th:unless="${clientes.isEmpty()}" th:href="@{/clientes/novo}">Novo cliente</a>
+    </div>
 
-<p th:if="${clientes.isEmpty()}">Você ainda não cadastrou nenhum cliente.</p>
+    <div class="vazio" th:if="${clientes.isEmpty()}">
+        <p>Você ainda não cadastrou nenhum cliente.</p>
+        <a class="botao" th:href="@{/clientes/novo}">Cadastrar o primeiro cliente</a>
+    </div>
 
-<table th:unless="${clientes.isEmpty()}">
-    <thead>
-    <tr>
-        <th>Nome</th>
-        <th>Telefone</th>
-        <th>E-mail</th>
-        <th>Ações</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="cliente : ${clientes}">
-        <td th:text="${cliente.nome}">Nome</td>
-        <td th:text="${cliente.telefone}">Telefone</td>
-        <td th:text="${cliente.email}">E-mail</td>
-        <td><a th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar</a></td>
-    </tr>
-    </tbody>
-</table>
+    <table class="lista" th:unless="${clientes.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${clientes}">
+                <td th:text="${cliente.nome}">Nome</td>
+                <td th:text="${cliente.telefone}">Telefone</td>
+                <td class="suave" th:text="${cliente.email} ?: 'Sem e-mail'">E-mail</td>
+                <td><a th:href="@{/clientes/{id}/editar(id=${cliente.id})}"
+                       th:attr="aria-label=${'Editar ' + cliente.nome}">Editar</a></td>
+            </tr>
+        </tbody>
+    </table>
+</main>
 </body>
 </html>

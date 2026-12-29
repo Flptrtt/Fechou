@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titulo, conteudo, secao)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${titulo}">Fechou</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" th:href="@{/}">Fechou
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 7C30 2 65 2 98 5" fill="none" stroke="#ffe45c" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </a>
+        <nav aria-label="Principal">
+            <a th:href="@{/clientes}" th:attr="aria-current=${secao == 'clientes' ? 'page' : null}">Clientes</a>
+        </nav>
+    </header>
+    <main th:replace="${conteudo}">Conteúdo</main>
+</body>
+</html>

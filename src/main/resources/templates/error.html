@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, ~{::main}, 'erro')}">
+<head>
+    <title>Algo deu errado - Fechou</title>
+</head>
+<body>
+<main class="estreito">
+    <h1 th:text="${status == 404 ? 'Não encontramos esta página' : 'Algo deu errado'}">Erro</h1>
+    <p th:text="${status == 404 ? 'O endereço pode estar errado ou o cadastro não existe mais.' : 'Tente de novo em alguns instantes.'}">Detalhes</p>
+    <a class="botao" th:href="@{/}">Voltar ao início</a>
+</main>
+</body>
+</html>
