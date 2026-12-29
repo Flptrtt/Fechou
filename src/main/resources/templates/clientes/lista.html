@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes - Fechou</title>
+</head>
+<body>
+<h1>Clientes</h1>
+<p><a th:href="@{/clientes/novo}">Novo cliente</a></p>
+
+<p th:if="${clientes.isEmpty()}">Você ainda não cadastrou nenhum cliente.</p>
+
+<table th:unless="${clientes.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>E-mail</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cliente : ${clientes}">
+        <td th:text="${cliente.nome}">Nome</td>
+        <td th:text="${cliente.telefone}">Telefone</td>
+        <td th:text="${cliente.email}">E-mail</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
