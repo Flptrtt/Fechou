@@ -17,6 +17,7 @@
         <th>Nome</th>
         <th>Telefone</th>
         <th>E-mail</th>
+        <th>Ações</th>
     </tr>
     </thead>
     <tbody>
@@ -24,6 +25,7 @@
         <td th:text="${cliente.nome}">Nome</td>
         <td th:text="${cliente.telefone}">Telefone</td>
         <td th:text="${cliente.email}">E-mail</td>
+        <td><a th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar</a></td>
     </tr>
     </tbody>
 </table>

@@ -1,5 +1,7 @@
 package com.fechou.service;
 
+import com.fechou.dto.ClienteForm;
+import com.fechou.exception.NaoEncontradoException;
 import com.fechou.model.Cliente;
 import com.fechou.model.Usuario;
 import com.fechou.repository.ClienteRepository;
@@ -24,10 +26,22 @@ public class ClienteService {
         return clienteRepository.findByUsuarioIdOrderByNome(usuario.getId());
     }
 
-    @Transactional
-    public void cadastrar(String nome, String telefone, String email) {
+    @Transactional(readOnly = true)
+    public Cliente buscar(Long id) {
         Usuario usuario = usuarioService.usuarioAtual();
-        String emailOuNulo = email.isBlank() ? null : email.trim();
-        clienteRepository.save(new Cliente(usuario, nome.trim(), telefone.trim(), emailOuNulo));
+        return clienteRepository.findByIdAndUsuarioId(id, usuario.getId())
+                .orElseThrow(() -> new NaoEncontradoException("Cliente não encontrado"));
+    }
+
+    @Transactional
+    public void cadastrar(ClienteForm form) {
+        Usuario usuario = usuarioService.usuarioAtual();
+        clienteRepository.save(new Cliente(usuario, form.getNome(), form.getTelefone(), form.getEmail()));
+    }
+
+    @Transactional
+    public void editar(Long id, ClienteForm form) {
+        Cliente cliente = buscar(id);
+        cliente.atualizar(form.getNome(), form.getTelefone(), form.getEmail());
     }
 }
